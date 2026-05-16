@@ -138,7 +138,9 @@ Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/XHtml.xhtml to edit t
                     </p:column>
 
                     <p:column headerText="Data">
-                        <h:outputText value="#{m.dataMatricula}"/>
+                        <h:outputText value="#{m.dataMatricula}">
+                            <f:convertDateTime pattern="dd-MM-yyyy"/>
+                        </h:outputText>
                     </p:column>
 
                     <p:column headerText="Valor">

@@ -68,6 +68,21 @@ public class MatriculaDAO {
         }
     }
 
+    // Listar matrículas de um aluno específico
+    public List<Matricula> listarMatriculasPorAluno(Integer idAluno) {
+        Session s = HibernateUtil.getSessionFactory().openSession();
+        try {
+            Query<Matricula> q = s.createQuery(
+                    "from Matricula m where m.aluno.idPessoa = :idAluno order by m.dataMatricula",
+                    Matricula.class
+            );
+            q.setParameter("idAluno", idAluno);
+            return q.list();
+        } finally {
+            s.close();
+        }
+    }
+
     //Conta quantos alunos por disciplina
     public int contarPorDisciplina(Integer idDisciplina) {
         Session s = HibernateUtil.getSessionFactory().openSession();
